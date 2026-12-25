@@ -1,655 +1,2095 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Misha 🎉</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-:root {
-  --ink: #572036;
-  --red: #a42b4a;
-  --paper: #fff9f2;
-  --line: #e6c7c2;
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font:
-    16px/1.65 system-ui,
-    sans-serif;
-}
-main,
-header,
-footer {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-header,
-nav,
-.row,
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-header {
-  padding: 21px 0;
-  border-bottom: 1px solid var(--line);
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-nav {
-  gap: 32px;
-  font-size: 14px;
-}
-nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-button,
-input,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-button {
-  border: 0;
-  cursor: pointer;
-  background: none;
-  padding: 0;
-}
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #b96422;
-  outline-offset: 5px;
-}
-.brand,
-.signature {
-  font:
-    italic 25px Georgia,
-    serif;
-}
-.brand span,
-.star {
-  color: var(--red);
-}
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  background: var(--red);
-  color: white;
-  padding: 13px 24px;
-  border-radius: 40px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.2s;
-}
-.btn:hover {
-  transform: translateY(-3px);
-}
-.light {
-  border: 1px solid var(--red);
-  background: transparent;
-  color: var(--red);
-  padding: 9px 19px;
-}
-.hero {
-  display: grid;
-  grid-template-columns: 55% 45%;
-  align-items: center;
-  padding: 68px 0 78px;
-}
-.label {
-  font: 600 12px/1.5 system-ui;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--red);
-}
-h1,
-h2,
-h3 {
-  font:
-    normal clamp(42px, 5vw, 70px)/1 Georgia,
-    serif;
-  letter-spacing: -0.045em;
-  margin: 14px 0 28px;
-}
-h1 {
-  font-size: clamp(56px, 7.4vw, 102px);
-  margin: 24px 0 34px;
-}
-h1 em {
-  display: block;
-  color: var(--red);
-  font-size: 1.47em;
-  line-height: 1.05;
-}
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.picture {
-  position: relative;
-  width: 78%;
-  margin: auto;
-  transform: rotate(4deg);
-  background: white;
-  padding: 14px 14px 0;
-  box-shadow:
-    0 14px 36px #5c251a24,
-    0 1px 4px #59241e16;
-}
-.picture:before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 31%;
-  width: 38%;
-  height: 36px;
-  background: repeating-linear-gradient(
-    90deg,
-    #edac9caa 0 4px,
-    #ffc4acaa 4px 8px
-  );
-  transform: rotate(-10deg);
-}
-img {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-}
-.picture img {
-  aspect-ratio: 3/4;
-  object-position: center 32%;
-}
-.picture .signature {
-  display: block;
-  padding: 14px 0;
-}
-.bloom {
-  position: absolute;
-  width: 33%;
-  left: -17%;
-  bottom: 3%;
-  transform: rotate(-16deg);
-  filter: drop-shadow(1px 4px 2px #77393022);
-}
-.star {
-  position: absolute;
-  right: -14%;
-  top: 6%;
-  font-size: clamp(40px, 5vw, 70px);
-}
-section {
-  padding: 70px 0;
-  border-top: 1px solid var(--line);
-}
-#letter {
-  background: #fbe5e1;
-  padding: clamp(26px, 6vw, 80px);
-  border: 0;
-  outline: 1px solid #dca7a2;
-  outline-offset: -10px;
-}
-#letter article {
-  max-width: 760px;
-  margin: auto;
-}
-#note {
-  white-space: pre-line;
-  font:
-    20px/1.7 Georgia,
-    serif;
-  margin: 0;
-}
-#note:first-line {
-  font-size: 1.6em;
-  font-style: italic;
-  color: var(--red);
-}
-#letter .signature {
-  text-align: right;
-  margin: 24px 0 0;
-}
-#gallery {
-  border: 0;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 18px;
-  margin-top: 30px;
-}
-.tile {
-  text-align: left;
-  min-width: 0;
-}
-.tile img {
-  aspect-ratio: 9/16;
-  border-radius: 100px 100px 5px 5px;
-  transition: 0.3s;
-}
-.tile:hover img {
-  transform: translateY(-6px);
-}
-.tile span {
-  display: block;
-  font: italic 19px Georgia;
-  margin-top: 13px;
-}
-small {
-  color: #805666;
-}
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 38px;
-}
-.event {
-  text-align: left;
-}
-.event img {
-  aspect-ratio: 16/9;
-  margin-bottom: 20px;
-  border-radius: 6px;
-}
-h3 {
-  font-size: 34px;
-  margin: 8px 0;
-}
-input,
-textarea {
-  display: block;
-  background: #fffdf9;
-  width: 100%;
-  border: 1px solid var(--line);
-  padding: 14px;
-  margin: 12px 0;
-  border-radius: 10px;
-  resize: vertical;
-}
-#list {
-  max-height: 340px;
-  overflow: auto;
-  overflow-wrap: anywhere;
-}
-#list article {
-  padding: 14px;
-  background: #fbe5e1;
-  margin: 10px 0;
-  white-space: pre-wrap;
-}
-footer {
-  border-top: 1px solid var(--line);
-  padding: 30px 0;
-  font-size: 14px;
-}
-dialog {
-  width: min(850px, 96vw);
-  border: 0;
-  border-radius: 14px;
-  background: #24171d;
-  color: white;
-  padding: 14px;
-}
-dialog::backdrop {
-  background: #210f19dd;
-}
-dialog img {
-  height: 65dvh;
-  object-fit: contain;
-  margin: 10px 0;
-}
-dialog button {
-  font-size: 24px;
-  min-width: 42px;
-}
-audio {
-  width: 100%;
-  display: block;
-}
-audio[hidden] {
-  display: none;
-}
-.petal {
-  position: fixed;
-  top: -30px;
-  pointer-events: none;
-  z-index: 10;
-  border-radius: 90% 0;
-  width: 12px;
-  height: 20px;
-}
-#notice {
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: white;
-  padding: 10px 18px;
-  border-radius: 16px;
-  text-align: center;
-}
-#notice:empty {
-  display: none;
-}
-@media (max-width: 760px) {
-  nav {
-    display: none;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    text-align: center;
-    padding: 40px 0 56px;
-  }
-  h1 {
-    font-size: 12vw;
-    margin: 14px 0 24px;
-  }
-  .actions {
-    justify-content: center;
-    gap: 10px;
-  }
-  .btn {
-    padding: 11px 16px;
-    font-size: 13px;
-  }
-  .picture {
-    max-width: 340px;
-    width: 75%;
-    padding: 10px 10px 0;
-  }
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 28px;
-  }
-  .tile:last-child {
-    grid-column: 1/-1;
-    width: 48%;
-    justify-self: center;
-  }
-  .pair {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  section {
-    padding: 44px 0;
-  }
-  #note {
-    font-size: 17px;
-  }
-  footer {
-    font-size: 12px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Misha ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Yellowtail&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+
+        /* ========== GLOBAL CSS ========== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff68aa;
+            --yellow: #ffec36;
+            --purple: #5123dc;
+            --dark: #20132c;
+            --cream: #fff6df;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ff3d00;
+            outline-offset: 5px;
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: black;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 20px;
+        }
+
+        /* ========== HERO BACKGROUND ========== */
+
+        .stage {
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(
+                    #7e003325 1px,
+                    transparent 1.5px
+                ) 0 0 / 6px 6px,
+                radial-gradient(
+                    ellipse at 65% 45%,
+                    #ffc1dc,
+                    transparent 60%
+                ),
+                var(--pink);
+        }
+
+        /* ========== NAVBAR ========== */
+
+        header {
+            width: min(1150px, 90%);
+            margin: auto;
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Yellowtail', cursive;
+            font-size: 36px;
+            transform: rotate(-5deg);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--purple);
+            transform: translateY(-4px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--yellow);
+            padding: 15px 26px;
+            border-radius: 50px;
+            border: 3px solid var(--dark);
+            color: var(--dark);
+            font-weight: 800;
+            box-shadow: 4px 5px var(--dark);
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            transform: translate(-3px, -4px);
+            box-shadow: 7px 9px var(--dark);
+        }
+
+        .btn:active {
+            transform: translate(3px, 4px);
+            box-shadow: none;
+        }
+
+        .secondary {
+            background: var(--cream);
+        }
+
+        #musicBtn {
+            padding: 11px 20px;
+            font-size: 14px;
+        }
+
+        /* ========== HERO SECTION ========== */
+
+        .hero {
+            width: min(1160px, 94%);
+            margin: auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 65px 0 95px;
+            container-type: inline-size;
+        }
+
+        .hero-text {
+            width: 52%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: entrance 1s ease both;
+        }
+
+        .birthday-date {
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 4px;
+            transform: rotate(-5deg);
+        }
+
+        h1 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 12.5cqw;
+            font-weight: 400;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--cream);
+            transform: rotate(-6deg);
+            margin: 18px 0;
+            -webkit-text-stroke: 0.55cqw var(--dark);
+            paint-order: stroke fill;
+            text-shadow:
+                3px 4px var(--dark),
+                6px 8px var(--dark);
+        }
+
+        h1 span {
+            display: block;
+            position: relative;
+            font-family: 'Yellowtail', cursive;
+            text-transform: none;
+            color: var(--yellow);
+            font-size: 14cqw;
+            margin-top: -2.5cqw;
+            transform: rotate(-5deg);
+            line-height: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 55px;
+        }
+
+        /* ========== POLAROID PHOTO ========== */
+
+        .photo-container {
+            position: relative;
+            width: 46%;
+            height: 46cqw;
+            animation: entrance 1.2s ease both;
+        }
+
+        .polaroid {
+            position: absolute;
+            width: 71%;
+            background: var(--cream);
+            border: 3px solid var(--dark);
+            border-radius: 14px;
+            box-shadow: 8px 10px var(--dark);
+            padding: 12px;
+            transform: rotate(7deg);
+            left: 5%;
+            top: 1%;
+            z-index: 3;
+            transition: 0.4s;
+            color: var(--dark);
+        }
+
+        .polaroid:hover {
+            transform: rotate(2deg) scale(1.05);
+        }
+
+        .polaroid img {
+            aspect-ratio: 0.81;
+            object-fit: cover;
+            object-position: center 34%;
+            border-radius: 6px;
+            border: 2px solid var(--dark);
+        }
+
+        .photo-caption {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            font-family: 'Yellowtail', cursive;
+            font-size: 2.5cqw;
+            padding-top: 12px;
+        }
+
+        .photo-caption span {
+            color: #ee236b;
+        }
+
+        .tape {
+            position: absolute;
+            width: 42%;
+            height: 8%;
+            top: -4%;
+            left: 29%;
+            transform: rotate(-12deg);
+            background: repeating-linear-gradient(
+                125deg,
+                #ffe54fe6 0 6px,
+                #fff394e6 6px 12px
+            );
+        }
+
+        /* ========== ROTATING VINYL ========== */
+
+        .vinyl {
+            position: absolute;
+            width: 77%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            right: -5%;
+            top: 11%;
+            display: grid;
+            place-items: center;
+            border: 4px solid var(--dark);
+            background:
+                repeating-radial-gradient(
+                    transparent 0 3px,
+                    #ffffff35 3px 4px
+                ),
+                conic-gradient(
+                    #161120,
+                    #76697e,
+                    #15111d 18%,
+                    #161120 44%,
+                    #786f8a 55%,
+                    #161120 70%,
+                    #161120
+                );
+            animation: rotateDisk 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-center {
+            width: 45%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #bd98ff;
+            border: 3px solid var(--dark);
+            display: grid;
+            place-items: center;
+            font-family: 'Yellowtail', cursive;
+            font-size: 2cqw;
+            color: var(--dark);
+        }
+
+        body.playing .vinyl {
+            animation-play-state: running;
+        }
+
+        body.playing #musicBtn {
+            background: var(--yellow);
+        }
+
+        @keyframes rotateDisk {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes entrance {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== STICKERS ========== */
+
+        .sticker {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .smiley {
+            font-size: 8cqw;
+            bottom: 0;
+            left: -7%;
+            filter: drop-shadow(4px 5px #20132c);
+        }
+
+        .lightning {
+            font-size: 8cqw;
+            right: 8%;
+            top: -10%;
+            animation-delay: 1s;
+            filter: drop-shadow(4px 5px #20132c);
+        }
+
+        .sparkle {
+            font-size: 6cqw;
+            color: white;
+            -webkit-text-stroke: 2px var(--dark);
+            right: 3%;
+            bottom: 0;
+        }
+
+        .sparkle-left {
+            left: 2%;
+            top: 8%;
+            color: white;
+            font-size: 6cqw;
+            -webkit-text-stroke: 2px var(--dark);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-8deg);
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(8deg);
+            }
+        }
+
+        /* ========== MOVING BANNER ========== */
+
+        .marquee {
+            background: var(--purple);
+            color: white;
+            border-block: 3px solid var(--dark);
+            overflow: hidden;
+            padding: 15px 0;
+        }
+
+        .marquee-track {
+            width: max-content;
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+
+        .marquee-track span {
+            white-space: nowrap;
+            font-family: 'Anton', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            padding-right: 35px;
+        }
+
+        .marquee-track b {
+            color: var(--yellow);
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ========== COMMON SECTIONS ========== */
+
+        main {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            color: var(--purple);
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: clamp(42px, 6vw, 78px);
+            text-transform: uppercase;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        /* ========== BIRTHDAY LETTER ========== */
+
+        .letter {
+            position: relative;
+            background: #fffdfa;
+            max-width: 900px;
+            margin: 100px auto 10px;
+            padding: 70px;
+            border: 3px solid var(--dark);
+            border-radius: 20px;
+            box-shadow: 10px 12px var(--dark);
+        }
+
+        .letter-tag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            background: var(--yellow);
+            font-family: 'Yellowtail', cursive;
+            padding: 8px 30px;
+            font-size: 30px;
+            white-space: nowrap;
+        }
+
+        .letter h3 {
+            font-family: 'Yellowtail', cursive;
+            color: #d52061;
+            font-size: clamp(34px, 5vw, 55px);
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Yellowtail', cursive;
+            font-size: 40px;
+            color: #d52061;
+        }
+
+        /* ========== GALLERY ========== */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .photo-card {
+            background: white;
+            border: 3px solid var(--dark);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 5px 6px var(--dark);
+            transition: 0.35s;
+            color: var(--dark);
+            min-width: 0;
+        }
+
+        .photo-card:nth-child(odd) {
+            transform: rotate(-4deg);
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(4deg);
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.09);
+            background: var(--yellow);
+            z-index: 3;
+        }
+
+        .photo-card img {
+            aspect-ratio: 9/16;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .song-title {
+            font-family: 'Yellowtail', cursive;
+            font-size: 21px;
+            padding: 14px 0 5px;
+            display: block;
+        }
+
+        /* ========== TIMELINE ========== */
+
+        .timeline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .memory {
+            padding: 18px;
+            border: 3px solid var(--dark);
+            background: #ffb6d5;
+            border-radius: 20px;
+            box-shadow: 8px 8px var(--dark);
+            text-align: left;
+            color: var(--dark);
+            transition: 0.3s;
+        }
+
+        .memory:nth-child(2) {
+            background: #c8afff;
+        }
+
+        .memory:hover {
+            transform: translateY(-10px);
+        }
+
+        .memory img {
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border: 2px solid var(--dark);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .memory h3 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .memory small {
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* ========== WISHES ========== */
+
+        .wishes-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 17px;
+            border: 2px solid var(--dark);
+            border-radius: 12px;
+            font: inherit;
+            margin: 12px 0;
+            box-shadow: 4px 4px var(--dark);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 3px solid var(--pink);
+        }
+
+        .form-actions {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #clearWishes {
+            background: transparent;
+            color: #b3154e;
+            font-weight: 700;
+        }
+
+        #wishesList {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 5px 10px 10px 0;
+        }
+
+        .wish-card {
+            background: #ffd4e7;
+            border: 2px solid var(--dark);
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            box-shadow: 4px 5px var(--dark);
+            overflow-wrap: anywhere;
+        }
+
+        .wish-card p {
+            margin: 10px 0;
+            white-space: pre-wrap;
+        }
+
+        /* ========== PHOTO VIEWER ========== */
+
+        dialog {
+            margin: auto;
+            border: none;
+            border-radius: 22px;
+            padding: 20px;
+            width: min(850px, 94vw);
+            background: #20132c;
+            color: white;
+            max-height: 94dvh;
+        }
+
+        dialog::backdrop {
+            background: #100617e8;
+            backdrop-filter: blur(12px);
+        }
+
+        .viewer-top,
+        .viewer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #fullPhoto {
+            width: 100%;
+            height: 65dvh;
+            object-fit: contain;
+            margin: 15px 0;
+        }
+
+        .viewer-btn {
+            background: transparent;
+            color: white;
+            font-size: 30px;
+            min-width: 40px;
+        }
+
+        audio {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* ========== BIRTHDAY CAKE ========== */
+
+        #cakeModal {
+            background: var(--purple);
+            max-width: 480px;
+            text-align: center;
+            padding: 45px 20px;
+            border: 3px solid var(--dark);
+            box-shadow: 8px 8px var(--yellow);
+            overflow: hidden;
+        }
+
+        #cakeModal h2 {
+            color: var(--yellow);
+            font-size: clamp(32px, 6vw, 48px);
+        }
+
+        .close-cake {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            background: transparent;
+            color: white;
+            font-size: 30px;
+        }
+
+        .cake-button {
+            background: transparent;
+            color: white;
+            width: 100%;
+        }
+
+        .cake {
+            position: relative;
+            width: 220px;
+            height: 130px;
+            margin: 110px auto 35px;
+            border: 4px solid var(--dark);
+            border-radius: 50% / 22%;
+            background: linear-gradient(
+                #ff8dc1 0 40%,
+                #ffed72 40% 55%,
+                #ff65a9 55% 100%
+            );
+            box-shadow:
+                0 12px 0 #c59aff,
+                0 16px 0 var(--dark);
+        }
+
+        .frosting {
+            position: absolute;
+            top: -5px;
+            left: -4px;
+            width: 220px;
+            height: 55px;
+            border-radius: 50%;
+            background: #fff6df;
+            border: 4px solid var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            font-size: 25px;
+        }
+
+        .candle {
+            width: 22px;
+            height: 65px;
+            position: absolute;
+            bottom: 86%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 3px solid var(--dark);
+            background: repeating-linear-gradient(
+                45deg,
+                #64ecff 0 8px,
+                #7751f7 8px 15px
+            );
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            top: -45px;
+            left: -4px;
+            background: #ffe600;
+            border-radius: 50% 50% 50% 0;
+            box-shadow:
+                0 0 25px #ffdb36,
+                0 0 55px #ff9900;
+            animation: flicker 0.4s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: rotate(-40deg) scale(0.9);
+            }
+
+            to {
+                transform: rotate(-50deg) scale(1.1);
+            }
+        }
+
+        .cake-button p {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        #cakeCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* ========== FOOTER ========== */
+
+        footer {
+            padding: 35px 15px;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+        }
+
+        footer h3 {
+            font-family: 'Yellowtail', cursive;
+            font-size: 38px;
+            margin-bottom: 12px;
+            color: var(--yellow);
+        }
+
+        /* ========== SCROLL ANIMATION ========== */
+
+        .animate {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: 0.8s ease;
+        }
+
+        .animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+
+        @media (max-width: 800px) {
+
+            nav {
+                display: none;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            header {
+                padding: 18px 0;
+            }
+
+            #musicBtn {
+                font-size: 12px;
+                padding: 10px 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                max-width: 480px;
+                padding: 20px 0 55px;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .birthday-date {
+                font-size: 12px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 20cqw;
+                -webkit-text-stroke: 1cqw var(--dark);
+                text-shadow:
+                    2px 3px var(--dark),
+                    4px 5px var(--dark);
+            }
+
+            h1 span {
+                font-size: 24cqw;
+                margin-top: -4cqw;
+            }
+
+            .hero-buttons {
+                margin-top: 35px;
+                gap: 12px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 12px 18px;
+                border-width: 2px;
+            }
+
+            .photo-container {
+                width: 78%;
+                height: 78cqw;
+                margin-top: 13cqw;
+            }
+
+            .polaroid {
+                padding: 9px;
+            }
+
+            .photo-caption {
+                font-size: 4cqw;
+            }
+
+            .smiley,
+            .lightning {
+                font-size: 13cqw;
+            }
+
+            .sparkle,
+            .sparkle-left {
+                font-size: 10cqw;
+            }
+
+            .marquee-track span {
+                font-size: 20px;
+            }
+
+            .letter {
+                padding: 45px 23px 25px;
+                margin-top: 70px;
+            }
+
+            .letter p {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            .letter-tag {
+                font-size: 24px;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px 16px;
+            }
+
+            .photo-card:last-child {
+                grid-column: 1 / -1;
+                width: 48%;
+                justify-self: center;
+            }
+
+            .song-title {
+                font-size: 18px;
+            }
+
+            .timeline,
+            .wishes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .memory {
+                padding: 12px;
+            }
+
+            .memory h3 {
+                font-size: 25px;
+            }
+
+            .signature {
+                font-size: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            .animate {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-<header>
-<a class="brand" href="#">For Misha <span>♡</span></a>
-<nav><a href="#letter">Letter</a><a href="#gallery">Gallery</a><a href="#timeline">Timeline</a><a href="#wishes">Wishes</a></nav>
-<button class="btn light" id="music">♫ Play music</button>
-</header>
-<main>
-<div class="hero">
-<div>
-<div class="label">✦ &nbsp; November 19 &nbsp; ✦</div>
-<h1>Happy Birthday<em>Misha~</em></h1>
-<div class="actions"><a class="btn" href="#letter">Read my letter ↓</a><button class="btn light" id="party">Celebrate 🎊</button></div>
-</div>
-<button class="picture" id="cover" aria-label="Open Misha’s photo and play Piyu Bole">
-<img alt="Misha" fetchpriority="high">
-<span class="signature">Piyu Bole &nbsp; ♫</span>
-<svg class="bloom" viewBox="-55 -55 110 110" aria-hidden="true">
-<defs><ellipse id="p" cy="-27" rx="15" ry="25" fill="#f78b94" stroke="#951f42" stroke-width="1.6"/></defs>
-<use href="#p"/><use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/>
-<circle r="15" fill="#ffc951" stroke="#951f42" stroke-width="2"/>
-</svg><span class="star" aria-hidden="true">✦</span>
-</button>
-</div>
-<section id="letter"><article><p id="note">Happy Birthday, Misha~
-Ek saal se hum dost hain, aur honestly, tumhari vibe hi sabse alag hai — nature itna achha, itna calm aur sweet ki koi bhi tumse instantly comfortable ho jata hai. Tum dance me already amazing ho, aur cultural head hone ka confidence tumhari personality ko aur bhi standout banata hai.
-Aur jab tum woh “hainnn?” bolti ho na… trust me, uss moment tum itni cute lagti ho ki banda chahe bhi toh ignore nahi kar sakta 😄💗 Tumhari smile, tumhara energy — sab kuch naturally positive feel karata hai.
 
-Aur haan, party se bachne ke chakkar me tumne birthday ki date batayi nahi… lekin hamne phir bhi pata laga liya! Tumhe kya laga, tum nahi bataogi toh hame pata nahi chalega? 😌
-Aur party me Sharma wale ka dosa pakka! 😂🔥
+    <!-- ========== HERO SECTION ========== -->
 
-Stay healthy, keep shining, and stay the same forever! ✨
+    <div class="stage">
 
-and once again, "Happy Birthday! May your dreams come true," "Wishing you a day filled with love, laughter, and joy," and "Cheers to another year of adventures!".  
+        <header>
 
+            <a href="#" class="logo">
+                ✿ Misha.fm
+            </a>
 
+            <nav>
+                <a href="#letter">Letter</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#wishes">Wishes</a>
+            </nav>
 
-jaruri suchna :- ha or jo niche web dev ka kamal dikhaya h uska review jarur dena ki kesa laga</p><p class="signature">— Priyansh ♡</p></article></section>
-<section id="gallery"><div class="label">01 / Photo album</div><h2>Memories Gallery</h2>
-Tip: Click any photo to view it and listen to its song — enjoy the celebration!
-<div class="grid"></div></section>
-<section id="timeline"><div class="label">02 / Our story</div><h2>Memory Timeline</h2><div class="pair"></div></section>
-<section id="wishes"><div class="label">03 / Guestbook</div><h2>Birthday Wishes</h2>
-<div class="pair"><form>
-<small>Wishes are saved only in this browser.</small>
-<input id="author" maxlength="70" placeholder="Your name (optional)" aria-label="Your name">
-<textarea rows="4" id="message" required maxlength="3000" placeholder="Write a wish..." aria-label="Write a wish"></textarea>
-<div class="row"><button class="btn">Post Wish</button><button type="button" id="clear">Clear All</button></div>
-</form><div id="list" aria-live="polite"></div></div></section>
-</main>
-<footer>Made with ❤️ for Misha — Wished by Priyansh <a href="#" aria-label="Back to top">↑</a></footer>
-<dialog aria-label="Photo viewer">
-<div class="row"><span id="caption"></span><button id="close" aria-label="Close">×</button></div>
-<img id="large" alt="">
-<div class="row"><button id="prev" aria-label="Previous">←</button><audio controls></audio><button id="next" aria-label="Next">→</button></div>
-</dialog>
-<div id="notice" role="status"></div>
-<script>
-const $ = (selector) => document.querySelector(selector);
-// Direct file previews load the published media. On GitHub Pages use sibling files.
-const media = (file) =>
-  location.protocol === "file:"
-    ? "https://lalb41305-jpg.github.io/m/" + file
-    : "./" + file;
-const photos = [
-  ["misha 0.jpeg", "Piyu Bole", "Piyu Bole (Parineeta) - (Raag.Fm) (2).mp3"],
-  ["misha-1.jpg", "Qayde Se", "Qayde Se - (Raag.Fm).mp3"],
-  ["misha 2.jpeg", "Sawaar Loon", "Sawaar Loon - (Raag.Fm) (2).mp3"],
-  ["misha 3.jpeg", "Main Agar Kahoon", "Main Agar Kahoon - (Raag.Fm) (2).mp3"],
-  ["misha 4.jpeg", "Dhoom Taana", "Dhoom Taana - (Raag.Fm) (2).mp3"],
-  ["Snapchat-2054938800.jpg", "Tum Se Hi", "Tum Se Hi - (Raag.Fm).mp3"],
-];
-const events = [
-  [
-    "first meet.jpeg",
-    "First Meet",
-    "16 April 2025",
-    "Celebration of Dumb Charade",
-  ],
-  [
-    "meet 2.jpeg",
-    "diwali meetup",
-    "21 October 2025",
-    "The best laughter and chaos 😄",
-  ],
-];
-const album = [...photos, ...events];
-$("#cover img").src = media(photos[0][0]);
-$("#cover").onclick = () => show(0);
-album.forEach(([file, title, date, description], i) => {
-  if (!i) return;
-  const button = document.createElement("button");
-  button.className = description ? "event" : "tile";
-  button.innerHTML =
-    '<img loading="lazy" alt="">' +
-    (description
-      ? '<div class="label">' +
-        date +
-        "</div><h3>" +
-        title +
-        "</h3>" +
-        description
-      : "<span>♫ &nbsp;" + title + "</span>");
-  button.firstChild.src = media(file);
-  button.onclick = () => show(i);
-  $(description ? "#timeline .pair" : ".grid").append(button);
-});
+            <button class="btn secondary" id="musicBtn">
+                ♫ Play Music
+            </button>
 
-const bg = new Audio(),
-  viewer = $("dialog"),
-  player = $("audio");
-bg.preload = "none";
-bg.loop = true;
-bg.src = media("happy-birthday-334876.mp3");
-bg.volume = 0.45;
-let index, resume, timeout;
-function notify(message) {
-  $("#notice").textContent = message;
-  clearTimeout(timeout);
-  timeout = setTimeout(() => ($("#notice").textContent = ""), 3200);
-}
-function playMusic() {
-  bg.play().catch((error) => {
-    if (error.name !== "AbortError")
-      notify("Music unavailable. Try Play music again.");
-  });
-}
-bg.onplay = bg.onpause = () => {
-  $("#music").textContent = bg.paused ? "♫ Play music" : "Ⅱ Pause music";
-};
-$("#music").onclick = () => (bg.paused ? playMusic() : bg.pause());
-function show(i) {
-  index = (i + album.length) % album.length;
-  const [file, title, song] = album[index];
-  if (!viewer.open) {
-    resume = !bg.paused;
-    bg.pause();
-    viewer.showModal();
-  }
-  $("#caption").textContent = index + 1 + " / " + album.length + " · " + title;
-  $("#large").src = media(file);
-  $("#large").alt = title;
-  player.pause();
-  player.hidden = index >= photos.length;
-  if (!player.hidden) {
-    player.src = media(song);
-    player.play().catch((error) => {
-      if (error.name !== "AbortError")
-        $("#caption").textContent = title + " · Try pressing play";
-    });
-  }
-}
-$("#prev").onclick = () => show(index - 1);
-$("#next").onclick = () => show(index + 1);
-$("#close").onclick = () => viewer.close();
-viewer.onclose = () => {
-  player.pause();
-  if (resume) playMusic();
-};
-viewer.onkeydown = (e) => {
-  if (e.target === player) return;
-  if (e.key === "ArrowRight") show(index + 1);
-  if (e.key === "ArrowLeft") show(index - 1);
-};
-let start;
-$("#large").ontouchstart = (e) => (start = e.touches[0].clientX);
-$("#large").ontouchend = (e) => {
-  const delta = start - e.changedTouches[0].clientX;
-  if (Math.abs(delta) > 50) show(index + Math.sign(delta));
-};
-$("#party").onclick = () => {
-  if (bg.paused) playMusic();
-  notify("Happy Birthday, Misha~ 💗");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".petal").forEach((el) => el.remove());
-  for (let i = 0; i < 74; i++) {
-    const petal = document.createElement("i");
-    petal.className = "petal";
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.background = ["#eb798a", "#ffbd49", "#ac264b", "#ffbdb4"][
-      i % 4
-    ];
-    document.body.append(petal);
-    const animation = petal.animate(
-      [
-        { transform: "translateY(0)" },
-        {
-          transform:
-            "translate(" +
-            (Math.random() * 220 - 110) +
-            "px,110vh) rotate(660deg)",
-        },
-      ],
-      { duration: 2400 + Math.random() * 2000, delay: Math.random() * 800 },
-    );
-    animation.onfinish = () => petal.remove();
-  }
-};
+        </header>
 
-const key = "misha_wishes";
-let wishes = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(key) || "[]");
-  if (!Array.isArray(saved)) throw new Error();
-  wishes = saved.filter((w) => w && typeof w.message === "string");
-} catch {
-  notify("Saved wishes unavailable in this browser.");
-  $("form button").disabled = true;
-}
-function render() {
-  $("#list").textContent = wishes.length ? "" : "No wishes yet — be the first!";
-  $("#clear").hidden = !wishes.length;
-  for (const w of wishes) {
-    const entry = document.createElement("article");
-    const name = document.createElement("strong"),
-      date = document.createElement("small");
-    name.textContent = w.name;
-    date.textContent = new Date(w.time).toLocaleString();
-    entry.append(name, "\n" + w.message + "\n", date);
-    $("#list").append(entry);
-  }
-}
-function save(items) {
-  try {
-    localStorage.setItem(key, JSON.stringify(items));
-  } catch {
-    notify("Could not save. Check browser storage.");
-    return false;
-  }
-  wishes = items;
-  render();
-  return true;
-}
-$("form").onsubmit = (e) => {
-  e.preventDefault();
-  const message = $("#message").value.trim();
-  if (!message) return notify("Write a wish first!");
-  const name = $("#author").value.trim() || "Anonymous";
-  if (save([{ name, message, time: new Date().toISOString() }, ...wishes]))
-    e.target.reset();
-};
-$("#clear").onclick = () => {
-  if (confirm("Clear all wishes from this browser?")) save([]);
-};
-render();
-</script>
+        <div class="hero">
+
+            <div class="hero-text">
+
+                <div class="birthday-date">
+                    ★ 19 NOVEMBER ★
+                </div>
+
+                <h1>
+                    HAPPY
+                    <br>
+                    BIRTHDAY
+                    <span>Misha!</span>
+                </h1>
+
+                <div class="hero-buttons">
+
+                    <button class="btn" id="celebrateBtn">
+                        ✦ Celebrate
+                    </button>
+
+                    <a href="#letter" class="btn secondary">
+                        Read Letter ↓
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="photo-container">
+
+                <button class="vinyl"
+                    id="vinyl"
+                    aria-label="Toggle music">
+
+                    <span class="vinyl-center">
+                        ★ Misha.fm ★
+                    </span>
+
+                </button>
+
+                <button class="polaroid"
+                    id="heroPhoto"
+                    aria-label="Open Misha's photo">
+
+                    <span class="tape"></span>
+
+                    <img id="mainImage"
+                        alt="Misha"
+                        fetchpriority="high">
+
+                    <span class="photo-caption">
+                        ▶ Piyu Bole
+                        <span>♡</span>
+                    </span>
+
+                </button>
+
+                <div class="sticker smiley">😊</div>
+
+                <div class="sticker lightning">⚡</div>
+
+                <div class="sticker sparkle">✦</div>
+
+            </div>
+
+            <div class="sticker sparkle-left">✦</div>
+
+        </div>
+
+        <!-- MOVING TEXT -->
+
+        <div class="marquee">
+
+            <div class="marquee-track" id="marqueeTrack">
+            </div>
+
+        </div>
+
+    </div>
+
+    <main>
+
+        <!-- ========== ORIGINAL LETTER ========== -->
+
+        <section class="letter" id="letter">
+
+            <div class="letter-tag">
+                A little note ♡
+            </div>
+
+            <h3>Happy Birthday, Misha~</h3>
+
+            <p>
+                Ek saal se hum dost hain, aur honestly,
+                tumhari vibe hi sabse alag hai — nature
+                itna achha, itna calm aur sweet ki koi bhi
+                tumse instantly comfortable ho jata hai.
+                Tum dance me already amazing ho, aur cultural
+                head hone ka confidence tumhari personality
+                ko aur bhi standout banata hai.
+            </p>
+
+            <p>
+                Aur jab tum woh “hainnn?” bolti ho na…
+                trust me, uss moment tum itni cute lagti ho
+                ki banda chahe bhi toh ignore nahi kar sakta
+                😄💗 Tumhari smile, tumhara energy — sab
+                kuch naturally positive feel karata hai.
+            </p>
+
+            <p>
+                Aur haan, party se bachne ke chakkar me tumne
+                birthday ki date batayi nahi… lekin hamne
+                phir bhi pata laga liya! Tumhe kya laga,
+                tum nahi bataogi toh hame pata nahi chalega? 😌
+            </p>
+
+            <p>
+                Aur party me Sharma wale ka dosa pakka! 😂🔥
+            </p>
+
+            <p>
+                Stay healthy, keep shining, and stay the
+                same forever! ✨
+            </p>
+
+            <p>
+                and once again, "Happy Birthday!
+                May your dreams come true,"
+                "Wishing you a day filled with love,
+                laughter, and joy," and
+                "Cheers to another year of adventures!".
+            </p>
+
+            <p>
+                jaruri suchna :- ha or jo niche web dev
+                ka kamal dikhaya h uska review jarur dena
+                ki kesa laga
+            </p>
+
+            <div class="signature">
+                — Priyansh ♡
+            </div>
+
+        </section>
+
+        <!-- ========== PHOTO GALLERY ========== -->
+
+        <section id="gallery">
+
+            <div class="section-label">
+                01 / Photo Album
+            </div>
+
+            <h2>Memories Gallery</h2>
+
+            <p>
+                Tip: Click any photo to view it and listen
+                to its song — enjoy the celebration!
+            </p>
+
+            <div class="gallery" id="galleryGrid">
+            </div>
+
+        </section>
+
+        <!-- ========== MEMORY TIMELINE ========== -->
+
+        <section id="timeline">
+
+            <div class="section-label">
+                02 / Our Story
+            </div>
+
+            <h2>Memory Timeline</h2>
+
+            <div class="timeline" id="timelineGrid">
+            </div>
+
+        </section>
+
+        <!-- ========== BIRTHDAY WISHES ========== -->
+
+        <section id="wishes">
+
+            <div class="section-label">
+                03 / Guestbook
+            </div>
+
+            <h2>Birthday Wishes</h2>
+
+            <div class="wishes-container">
+
+                <form id="wishForm">
+
+                    <small>
+                        Wishes are saved only in this browser.
+                    </small>
+
+                    <input
+                        type="text"
+                        id="wishName"
+                        placeholder="Your name (optional)"
+                        aria-label="Your name"
+                        maxlength="70">
+
+                    <textarea
+                        id="wishText"
+                        rows="5"
+                        placeholder="Write a wish..."
+                        aria-label="Your wish"
+                        maxlength="3000"
+                        required></textarea>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn">
+                            Post Wish ❤️
+                        </button>
+
+                        <button type="button" id="clearWishes">
+                            Clear All
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="wishesList" aria-live="polite">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+
+    <footer>
+
+        <h3>Keep Shining, Misha!</h3>
+
+        <p>
+            Made with ❤️ for Misha — Wished by Priyansh
+        </p>
+
+        <br>
+
+        <a href="#">Back to top ↑</a>
+
+    </footer>
+
+    <!-- ========== FULLSCREEN GALLERY ========== -->
+
+    <dialog id="photoModal" aria-label="Photo viewer">
+
+        <div class="viewer-top">
+
+            <strong id="photoTitle"></strong>
+
+            <button class="viewer-btn"
+                id="closePhoto"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <img id="fullPhoto" alt="Birthday memory">
+
+        <div class="viewer-bottom">
+
+            <button class="viewer-btn"
+                id="prevPhoto"
+                aria-label="Previous photo">
+                ←
+            </button>
+
+            <audio id="photoAudio" controls></audio>
+
+            <button class="viewer-btn"
+                id="nextPhoto"
+                aria-label="Next photo">
+                →
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ========== INTERACTIVE CAKE ========== -->
+
+    <dialog id="cakeModal" aria-labelledby="cakeTitle">
+
+        <canvas id="cakeCanvas"></canvas>
+
+        <button class="close-cake"
+            id="closeCake"
+            aria-label="Close">
+            ×
+        </button>
+
+        <h2 id="cakeTitle">
+            Make a wish!
+        </h2>
+
+        <button class="cake-button" id="blowCandle">
+
+            <div class="cake">
+
+                <div class="frosting">
+                    🍓 🍒 🍓
+                </div>
+
+                <div class="candle">
+
+                    <div class="flame" id="flame"></div>
+
+                </div>
+
+            </div>
+
+            <p id="cakeMessage">
+                Tap to blow out the candle 🕯️
+            </p>
+
+        </button>
+
+    </dialog>
+
+    <!-- ========== JAVASCRIPT ========== -->
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+        // Existing GitHub Pages website
+        const WEBSITE =
+            "https://lalb41305-jpg.github.io/m/";
+
+        // Local HTML preview and GitHub Pages support
+        function media(file) {
+
+            const localPreview =
+                location.protocol === "file:" ||
+                location.hostname === "localhost" ||
+                location.hostname === "127.0.0.1";
+
+            return localPreview
+                ? WEBSITE + encodeURIComponent(file)
+                : "./" + encodeURIComponent(file);
+        }
+
+        // ========== ORIGINAL PHOTOS & SONGS ==========
+
+        const photos = [
+
+            {
+                image: "misha 0.jpeg",
+                title: "Piyu Bole",
+                audio: "Piyu Bole (Parineeta) - (Raag.Fm) (2).mp3"
+            },
+
+            {
+                image: "misha-1.jpg",
+                title: "Qayde Se",
+                audio: "Qayde Se - (Raag.Fm).mp3"
+            },
+
+            {
+                image: "misha 2.jpeg",
+                title: "Sawaar Loon",
+                audio: "Sawaar Loon - (Raag.Fm) (2).mp3"
+            },
+
+            {
+                image: "misha 3.jpeg",
+                title: "Main Agar Kahoon",
+                audio: "Main Agar Kahoon - (Raag.Fm) (2).mp3"
+            },
+
+            {
+                image: "misha 4.jpeg",
+                title: "Dhoom Taana",
+                audio: "Dhoom Taana - (Raag.Fm) (2).mp3"
+            },
+
+            {
+                image: "Snapchat-2054938800.jpg",
+                title: "Tum Se Hi",
+                audio: "Tum Se Hi - (Raag.Fm).mp3"
+            }
+
+        ];
+
+        // ========== ORIGINAL TIMELINE ==========
+
+        const memories = [
+
+            {
+                image: "first meet.jpeg",
+                title: "First Meet",
+                date: "16 April 2025",
+                description: "Celebration of Dumb Charade"
+            },
+
+            {
+                image: "meet 2.jpeg",
+                title: "diwali meetup",
+                date: "21 October 2025",
+                description: "The best laughter and chaos 😄"
+            }
+
+        ];
+
+        const album = [...photos, ...memories];
+
+        $("mainImage").src = media(photos[0].image);
+
+        // ========== MOVING BANNER ==========
+
+        const banner = `
+            <span>
+                HAPPY BIRTHDAY
+                <b> ✦ </b>
+                MISHA
+                <b> ✿ </b>
+                KEEP SHINING
+                <b> ★ </b>
+                NOV 19
+                <b> ✦ </b>
+            </span>
+        `;
+
+        $("marqueeTrack").innerHTML = banner.repeat(8);
+
+        // ========== BACKGROUND MUSIC ==========
+
+        const bgMusic = new Audio();
+
+        bgMusic.src = media("happy-birthday-334876.mp3");
+        bgMusic.loop = true;
+        bgMusic.volume = 0.45;
+        bgMusic.preload = "none";
+
+        const musicBtn = $("musicBtn");
+
+        async function playMusic() {
+
+            try {
+
+                await bgMusic.play();
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+                    musicBtn.textContent = "♫ Try Again";
+                }
+            }
+        }
+
+        function toggleMusic() {
+
+            if (bgMusic.paused) {
+                playMusic();
+            } else {
+                bgMusic.pause();
+            }
+        }
+
+        bgMusic.onplay = () => {
+
+            document.body.classList.add("playing");
+            musicBtn.textContent = "Ⅱ Pause Music";
+
+        };
+
+        bgMusic.onpause = () => {
+
+            document.body.classList.remove("playing");
+            musicBtn.textContent = "♫ Play Music";
+
+        };
+
+        musicBtn.onclick = toggleMusic;
+
+        $("vinyl").onclick = toggleMusic;
+
+        // ========== CREATE GALLERY ==========
+
+        photos.slice(1).forEach((photo, index) => {
+
+            const card = document.createElement("button");
+
+            card.className = "photo-card";
+
+            const image = document.createElement("img");
+
+            image.src = media(photo.image);
+            image.alt = "Misha photo " + (index + 1);
+            image.loading = "lazy";
+
+            const song = document.createElement("span");
+
+            song.className = "song-title";
+            song.textContent = "♫ " + photo.title;
+
+            card.append(image, song);
+
+            card.onclick = () => openPhoto(index + 1);
+
+            $("galleryGrid").appendChild(card);
+
+        });
+
+        // ========== CREATE MEMORY TIMELINE ==========
+
+        memories.forEach((memory, index) => {
+
+            const card = document.createElement("button");
+
+            card.className = "memory";
+
+            const image = document.createElement("img");
+
+            image.src = media(memory.image);
+            image.alt = memory.title;
+            image.loading = "lazy";
+
+            const date = document.createElement("small");
+
+            date.textContent = memory.date;
+
+            const title = document.createElement("h3");
+
+            title.textContent = memory.title;
+
+            const description = document.createElement("p");
+
+            description.textContent = memory.description;
+
+            card.append(image, date, title, description);
+
+            card.onclick = () =>
+                openPhoto(photos.length + index);
+
+            $("timelineGrid").appendChild(card);
+
+        });
+
+        // ========== PHOTO VIEWER ==========
+
+        const photoModal = $("photoModal");
+        const photoAudio = $("photoAudio");
+
+        let currentIndex = 0;
+        let resumeMusic = false;
+
+        function openPhoto(index) {
+
+            currentIndex =
+                (index + album.length) % album.length;
+
+            const photo = album[currentIndex];
+
+            if (!photoModal.open) {
+
+                resumeMusic = !bgMusic.paused;
+
+                bgMusic.pause();
+
+                photoModal.showModal();
+            }
+
+            $("fullPhoto").src = media(photo.image);
+            $("fullPhoto").alt = photo.title;
+
+            $("photoTitle").textContent =
+                `${currentIndex + 1} / ${album.length} · ${photo.title}`;
+
+            photoAudio.pause();
+
+            if (photo.audio) {
+
+                photoAudio.hidden = false;
+                photoAudio.src = media(photo.audio);
+
+                photoAudio.play().catch(error => {
+
+                    if (error.name !== "AbortError") {
+                        console.log("Press play to start the song.");
+                    }
+
+                });
+
+            } else {
+
+                photoAudio.hidden = true;
+                photoAudio.removeAttribute("src");
+                photoAudio.load();
+
+            }
+        }
+
+        $("heroPhoto").onclick = () => openPhoto(0);
+
+        $("nextPhoto").onclick = () =>
+            openPhoto(currentIndex + 1);
+
+        $("prevPhoto").onclick = () =>
+            openPhoto(currentIndex - 1);
+
+        $("closePhoto").onclick = () => photoModal.close();
+
+        photoModal.onclose = () => {
+
+            photoAudio.pause();
+
+            if (resumeMusic) {
+                playMusic();
+            }
+
+        };
+
+        // Keyboard navigation
+
+        document.addEventListener("keydown", event => {
+
+            if (!photoModal.open) return;
+
+            if (event.target === photoAudio) return;
+
+            if (event.key === "ArrowRight") {
+                openPhoto(currentIndex + 1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                openPhoto(currentIndex - 1);
+            }
+
+        });
+
+        // Mobile swipe navigation
+
+        let startX = 0;
+
+        $("fullPhoto").addEventListener("touchstart", event => {
+
+            startX = event.touches[0].clientX;
+
+        }, { passive: true });
+
+        $("fullPhoto").addEventListener("touchend", event => {
+
+            const endX = event.changedTouches[0].clientX;
+
+            const difference = startX - endX;
+
+            if (Math.abs(difference) > 50) {
+
+                openPhoto(
+                    currentIndex + Math.sign(difference)
+                );
+
+            }
+
+        });
+
+        // ========== CONFETTI ==========
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        function celebrate() {
+
+            if (reducedMotion.matches) return;
+
+            if (typeof confetti !== "function") return;
+
+            confetti({
+                particleCount: 150,
+                spread: 110,
+                origin: { y: 0.65 },
+                colors: [
+                    "#ff68aa",
+                    "#ffec36",
+                    "#5123dc",
+                    "#00e5ff",
+                    "#ffffff"
+                ]
+            });
+
+        }
+
+        // ========== BIRTHDAY CAKE ==========
+
+        const cakeModal = $("cakeModal");
+
+        let candleBlown = false;
+
+        let cakeConfetti = null;
+
+        let fireworkTimer = null;
+
+        $("celebrateBtn").onclick = () => {
+
+            candleBlown = false;
+
+            $("flame").style.display = "block";
+
+            $("cakeTitle").textContent = "Make a wish!";
+
+            $("cakeMessage").textContent =
+                "Tap to blow out the candle 🕯️";
+
+            if (bgMusic.paused) {
+                playMusic();
+            }
+
+            cakeModal.showModal();
+
+            if (
+                !cakeConfetti &&
+                typeof confetti === "function"
+            ) {
+
+                cakeConfetti = confetti.create(
+                    $("cakeCanvas"),
+                    {
+                        resize: true,
+                        useWorker: false
+                    }
+                );
+
+            }
+
+        };
+
+        function fireworks() {
+
+            if (!cakeConfetti || reducedMotion.matches) {
+                return;
+            }
+
+            clearInterval(fireworkTimer);
+
+            const end = Date.now() + 4000;
+
+            cakeConfetti({
+                particleCount: 120,
+                spread: 150,
+                origin: { x: 0.5, y: 0.6 }
+            });
+
+            fireworkTimer = setInterval(() => {
+
+                if (Date.now() > end || !cakeModal.open) {
+
+                    clearInterval(fireworkTimer);
+
+                    return;
+                }
+
+                cakeConfetti({
+                    particleCount: 24,
+                    startVelocity: 25,
+                    spread: 360,
+                    ticks: 70,
+                    gravity: 0.75,
+                    scalar: 0.9,
+                    origin: {
+                        x: Math.random(),
+                        y: Math.random() * 0.65
+                    },
+                    colors: [
+                        "#ffec36",
+                        "#ff68aa",
+                        "#ffffff",
+                        "#00e5ff",
+                        "#ff9600"
+                    ]
+                });
+
+            }, 250);
+
+        }
+
+        $("blowCandle").onclick = () => {
+
+            if (candleBlown) {
+
+                cakeModal.close();
+
+                $("letter").scrollIntoView({
+                    behavior: reducedMotion.matches
+                        ? "instant"
+                        : "smooth"
+                });
+
+                return;
+            }
+
+            candleBlown = true;
+
+            $("flame").style.display = "none";
+
+            $("cakeTitle").textContent =
+                "Happy Birthday Misha! 💗";
+
+            $("cakeMessage").textContent =
+                "Read your special letter ↓";
+
+            fireworks();
+
+        };
+
+        $("closeCake").onclick = () => cakeModal.close();
+
+        cakeModal.onclose = () => {
+
+            clearInterval(fireworkTimer);
+
+            if (cakeConfetti) {
+                cakeConfetti.reset();
+            }
+
+        };
+
+        // ========== WISHES STORAGE ==========
+
+        const STORAGE_KEY = "misha_wishes";
+
+        let wishes = [];
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            if (Array.isArray(saved)) {
+
+                wishes = saved.filter(wish =>
+                    wish && typeof wish.message === "string"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.log("Could not load saved wishes.");
+
+        }
+
+        function renderWishes() {
+
+            const list = $("wishesList");
+
+            list.replaceChildren();
+
+            $("clearWishes").hidden = wishes.length === 0;
+
+            if (wishes.length === 0) {
+
+                list.textContent =
+                    "No wishes yet — be the first! 💌";
+
+                return;
+            }
+
+            wishes.forEach(wish => {
+
+                const card = document.createElement("div");
+
+                card.className = "wish-card";
+
+                const name = document.createElement("strong");
+
+                name.textContent = wish.name || "Anonymous";
+
+                const message = document.createElement("p");
+
+                message.textContent = wish.message;
+
+                const date = document.createElement("small");
+
+                date.textContent =
+                    new Date(wish.time).toLocaleString();
+
+                card.append(name, message, date);
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+        function saveWishes(updatedWishes) {
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(updatedWishes)
+                );
+
+                wishes = updatedWishes;
+
+                renderWishes();
+
+                return true;
+
+            } catch (error) {
+
+                alert("Unable to save wishes in this browser.");
+
+                return false;
+            }
+
+        }
+
+        $("wishForm").addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const name =
+                $("wishName").value.trim() || "Anonymous";
+
+            const message =
+                $("wishText").value.trim();
+
+            if (!message) {
+
+                alert("Please write a wish first!");
+
+                return;
+            }
+
+            const wish = {
+
+                name: name,
+                message: message,
+                time: new Date().toISOString()
+
+            };
+
+            if (saveWishes([wish, ...wishes])) {
+
+                $("wishForm").reset();
+
+                celebrate();
+
+            }
+
+        });
+
+        $("clearWishes").onclick = () => {
+
+            if (confirm("Clear all wishes from this browser?")) {
+
+                saveWishes([]);
+
+            }
+
+        };
+
+        renderWishes();
+
+        // ========== SCROLL REVEAL ANIMATION ==========
+
+        if (
+            "IntersectionObserver" in window &&
+            !reducedMotion.matches
+        ) {
+
+            const observer = new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.08
+                }
+
+            );
+
+            document.querySelectorAll("main section")
+                .forEach(section => {
+
+                    section.classList.add("animate");
+
+                    observer.observe(section);
+
+                });
+
+        }
+
+        // ========== WELCOME CELEBRATION ==========
+
+        window.addEventListener("load", () => {
+
+            setTimeout(() => {
+
+                if (
+                    !cakeModal.open &&
+                    !photoModal.open &&
+                    window.scrollY < 100
+                ) {
+
+                    celebrate();
+
+                }
+
+            }, 1100);
+
+        });
+
+    </script>
+
 </body>
+
 </html>
