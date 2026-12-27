@@ -3870,6 +3870,136 @@ const photos = [
 
 ];
 
+// Misha — special memory & butterfly
+const KINNA_SONA_HOOK = 45; // seconds, adjust to your recording
+photos.push({
+  image: "03941e8b-cb55-4e8c-a21a-6c7a2a7246c1.jpg",
+  title: "Kinna Sona",
+  audio: "Kinna Sona Bhaag Johnny 128 Kbps.mp3",
+  start: KINNA_SONA_HOOK
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  function seek(player, item) {
+    if (item?.start > 0 && item.start < player.duration) {
+      player.currentTime = item.start;
+    }
+  }
+
+  music.addEventListener("loadedmetadata", () =>
+    seek(music, playlist[currentTrack])
+  );
+  modalAudio.addEventListener("loadedmetadata", () =>
+    seek(modalAudio, album[currentPhoto])
+  );
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .gallery-item:nth-child(7) {
+      grid-column: 5 / span 4;
+      grid-row: span 4;
+    }
+    @media(max-width:760px) {
+      .gallery-item:nth-child(7) {
+        grid-column: 1/-1;
+        grid-row: auto;
+        width: 65%;
+        justify-self: center;
+      }
+    }
+    #fairy, .fairy-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1100;
+    }
+    #fairy {
+      top: 0;
+      left: 0;
+      width: 42px;
+      filter: drop-shadow(0 0 6px #da97ff);
+    }
+    #fairy svg {
+      display: block;
+      width: 100%;
+      animation: flap .38s ease-in-out infinite alternate;
+    }
+    .fairy-star {
+      color: #fff5d6;
+      font-style: normal;
+      line-height: 1;
+      text-shadow: 0 0 4px #a446ed, 0 0 9px #d18aff;
+    }
+  `;
+  document.head.append(style);
+
+  const fairy = document.createElement("div");
+  fairy.id = "fairy";
+  fairy.hidden = true;
+  fairy.setAttribute("aria-hidden", "true");
+  fairy.innerHTML = '<svg viewBox="0 0 120 95"><use href="#butterfly"/></svg>';
+  document.body.append(fairy);
+
+  function sparkle(x, y) {
+    const star = document.createElement("i");
+    star.className = "fairy-star";
+    star.setAttribute("aria-hidden", "true");
+    star.textContent = Math.random() < .5 ? "✦" : "✧";
+    star.style.left = x + "px";
+    star.style.top = y + "px";
+    star.style.fontSize = 9 + Math.random() * 12 + "px";
+    document.body.append(star);
+    const drift = Math.random() * 56 - 28;
+    star.animate([
+      { opacity: 1, transform: "scale(1)" },
+      { opacity: 0, transform: `translate(${drift}px,34px) rotate(100deg) scale(.1)` }
+    ], 650).onfinish = () => star.remove();
+  }
+
+  let x, y, tx, ty, frame = 0, last = 0;
+  function fly(t) {
+    const dx = tx - x, dy = ty - y;
+    x += dx * .22;
+    y += dy * .22;
+    const tilt = Math.max(-30, Math.min(30, dx * .6));
+    fairy.style.transform = `translate3d(${x}px,${y}px,0) rotate(${tilt}deg)`;
+    const distance = Math.hypot(dx, dy);
+    if (distance > 2 && t - last > 35) {
+      last = t;
+      sparkle(x + 14, y + 12);
+    }
+    frame = distance > .4 ? requestAnimationFrame(fly) : 0;
+  }
+
+  function hide() {
+    fairy.hidden = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+
+  window.addEventListener("pointermove", e => {
+    if (reduceMotion.matches || e.pointerType === "touch" || modal.open) return hide();
+    tx = e.clientX + (e.clientX > innerWidth - 65 ? -55 : 12);
+    ty = Math.max(0, Math.min(innerHeight - 40, e.clientY - 22));
+    if (fairy.hidden) {
+      x = tx;
+      y = ty;
+      fairy.hidden = false;
+    }
+    if (!frame) frame = requestAnimationFrame(fly);
+  });
+
+  window.addEventListener("pointerdown", e => {
+    if (reduceMotion.matches || modal.open) return;
+    for (let i = 0; i < 10; i++) {
+      sparkle(e.clientX + Math.random()*32 - 16,
+              e.clientY + Math.random()*32 - 16);
+    }
+  });
+  document.documentElement.addEventListener("pointerleave", hide);
+  window.addEventListener("blur", hide);
+  reduceMotion.addEventListener("change", hide);
+});
+
 const memories = [
 
     {
@@ -4856,3 +4986,4 @@ if (
 
 </body>
 </html>
+
